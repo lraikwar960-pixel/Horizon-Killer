@@ -1,6 +1,7 @@
 package com.lraikwar.horizonkiller;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.net.Uri;
