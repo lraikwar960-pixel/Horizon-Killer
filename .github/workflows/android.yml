@@ -28,7 +28,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Horizon-Killer-debug-apk
+          name: The-Launcher-Killer-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish direct-install APK release
@@ -40,6 +40,6 @@ jobs:
             gh release upload latest "$APK" --clobber
           else
             gh release create latest "$APK" \
-              --title "Horizon Killer - Latest APK" \
+              --title "The Launcher Killer - Latest APK" \
               --notes "Latest direct-install APK build from the main branch."
           fi
