@@ -12,14 +12,14 @@ A low-RAM Android Minecraft launcher/manager project for older devices.
 - FPS/graphics assistant preset for 2 GB-class devices
 - Device diagnostics
 - App settings shortcut
-- Java instance-management foundation
+- Java Edition integration foundation: detects an installed PojavLauncher engine and can hand off to it
 - GitHub Actions APK build
 
 ## Important Bedrock limits
 The Launcher Killer does not patch, inject code into, or bypass Minecraft. Bedrock add-ons/resource packs are handled through supported file-import/open mechanisms. Shader support depends on the Minecraft version and rendering system; the launcher cannot guarantee arbitrary third-party shader injection.
 
 ## Java Edition
-The project does not bundle Minecraft or bypass account/licensing requirements. A complete Java runtime, version downloader, Microsoft authentication flow, libraries/assets, LWJGL/renderer integration, and touch controls are still engineering work before Java Edition can be a full launcher.
+The project does not bundle Minecraft or bypass account/licensing requirements. The current build adds the Java Edition integration point and can hand off to an installed PojavLauncher engine. A self-contained Java engine still requires the runtime, version management, Microsoft authentication, libraries/assets, LWJGL/renderer integration, and touch controls to be integrated into this project.
 
 ## Build
 GitHub Actions builds the debug APK.
