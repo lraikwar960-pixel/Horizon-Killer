@@ -162,8 +162,7 @@ public class MainActivity extends Activity {
         badge.setTypeface(Typeface.DEFAULT_BOLD);
         card.addView(badge);
 
-        TextView title = text("Your Minecraft.
-Your way.", 30, WHITE);
+        TextView title = text("Your Minecraft.\\nYour way.", 30, WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setPadding(0, dp(9), 0, dp(5));
         card.addView(title);
