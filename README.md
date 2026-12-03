@@ -1,4 +1,4 @@
-# Horizon Killer
+# The Launcher Killer
 
 A low-RAM Android Minecraft launcher/manager project for older devices.
 
@@ -16,7 +16,7 @@ A low-RAM Android Minecraft launcher/manager project for older devices.
 - GitHub Actions APK build
 
 ## Important Bedrock limits
-Horizon Killer does not patch, inject code into, or bypass Minecraft. Bedrock add-ons/resource packs are handled through supported file-import/open mechanisms. Shader support depends on the Minecraft version and rendering system; the launcher cannot guarantee arbitrary third-party shader injection.
+The Launcher Killer does not patch, inject code into, or bypass Minecraft. Bedrock add-ons/resource packs are handled through supported file-import/open mechanisms. Shader support depends on the Minecraft version and rendering system; the launcher cannot guarantee arbitrary third-party shader injection.
 
 ## Java Edition
 The project does not bundle Minecraft or bypass account/licensing requirements. A complete Java runtime, version downloader, Microsoft authentication flow, libraries/assets, LWJGL/renderer integration, and touch controls are still engineering work before Java Edition can be a full launcher.
