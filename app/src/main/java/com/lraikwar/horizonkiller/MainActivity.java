@@ -278,7 +278,13 @@ public class MainActivity extends Activity {
     }
 
     private void openJavaOrTest() {
-        showTestEnvironment("Java Edition", "JAVA LAUNCH FLOW", "This build opens the launch flow, but it does not contain Minecraft Java. A real Java launch requires legitimate game files, Microsoft authentication, a compatible Java runtime and renderer.");
+        if (JavaEditionManager.isPojavInstalled(this)) {
+            if (JavaEditionManager.launchInstalledJavaLauncher(this)) {
+                setStatus("●  JAVA  •  Installed Java engine opened");
+                return;
+            }
+        }
+        showTestEnvironment("Java Edition", "JAVA ENGINE READY", "The Launcher Killer now has a Java Edition integration point. On this device no compatible Java launcher engine was detected yet. The app does not bundle Minecraft or bypass its account/licensing requirements.");
     }
 
     private void openBedrockOrTest() {
