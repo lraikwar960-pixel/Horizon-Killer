@@ -22,7 +22,7 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        prefs = getSharedPreferences("horizon_killer", MODE_PRIVATE);
+        prefs = getSharedPreferences("the_launcher_killer", MODE_PRIVATE);
         buildHome();
     }
 
@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.rgb(16,19,24));
         scroll.addView(root);
 
-        TextView title = text("Horizon Killer", 28);
+        TextView title = text("The Launcher Killer", 28);
         root.addView(title);
         TextView sub = text("Low-RAM Minecraft launcher + Bedrock manager", 14);
         root.addView(sub);
@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
         addButton("Device diagnostics", v -> showDiagnostics());
         addButton("App settings", v -> showAppSettings());
 
-        status = text("Ready — Horizon Killer does not bundle Minecraft files.",14);
+        status = text("Ready — The Launcher Killer does not bundle Minecraft files.",14);
         status.setTextColor(Color.WHITE);
         root.addView(status);
         setContentView(scroll);
@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
     private void showPackInfo(){
         new AlertDialog.Builder(this)
             .setTitle("Pack Manager")
-            .setMessage("Horizon Killer keeps the selected file through Android's document provider and can hand it to the installed Minecraft app. It does not patch Minecraft or bypass its security.")
+            .setMessage("The Launcher Killer keeps the selected file through Android's document provider and can hand it to the installed Minecraft app. It does not patch Minecraft or bypass its security.")
             .setPositiveButton("OK", null).show();
     }
 
@@ -228,13 +228,13 @@ public class MainActivity extends Activity {
         TextView label=text("Suggested for 2 GB RAM: render distance 4–6 chunks, simulation distance 4, particles low, fancy graphics off, clouds off.",13);
         box.addView(label);
         new AlertDialog.Builder(this).setTitle("FPS / Graphics Assistant")
-            .setMessage("Use these as a safe starting preset inside Minecraft. Horizon Killer cannot directly force Minecraft's renderer or guarantee an FPS increase.")
+            .setMessage("Use these as a safe starting preset inside Minecraft. The Launcher Killer cannot directly force Minecraft's renderer or guarantee an FPS increase.")
             .setPositiveButton("Save preset",(d,w)->prefs.edit().putBoolean("low_graphics_preset",true).apply())
             .setNegativeButton("Close",null).show();
     }
 
     private void cleanupLauncher(){
-        status.setText("Launcher cleanup: no temporary game files are deleted. Horizon Killer avoids unnecessary background work and only manages its own data.");
+        status.setText("Launcher cleanup: no temporary game files are deleted. The Launcher Killer avoids unnecessary background work and only manages its own data.");
     }
 
     private void showAppSettings(){
