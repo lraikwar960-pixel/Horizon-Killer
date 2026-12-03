@@ -12,29 +12,54 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Checkout open-source Android Java Edition runtime
+        uses: actions/checkout@v4
+        with:
+          repository: AngelAuraMC/Amethyst-Android
+          ref: v3_openjdk
+          path: runtime
+          submodules: recursive
+
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - name: Prepare Android SDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Build open-source Java compatibility engine
-        run: |
-          git clone --recursive --depth 1 https://github.com/AngelAuraMC/Amethyst-Android.git runtime
-          cd runtime
-          chmod +x gradlew
-          ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+          gradle-version: '9.6.1'
 
-      - name: Package port APK
+      - name: Prepare Java runtime component
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          workflow: build.yml
+          path: runtime/app_pojavlauncher/src/main/assets/components/jre
+          workflow_conclusion: completed
+          repo: AngelAuraMC/angelauramc-openjdk-build
+          branch: buildjre8
+          name: jre8-pojav
+
+      - name: Build Android Java Edition port
+        working-directory: runtime
+        run: |
+          chmod +x gradlew
+          ./scripts/languagelist_updater.sh
+          gradle :app_pojavlauncher:assembleDebug --no-daemon
+
+      - name: Package APK
         run: |
           mkdir -p artifacts
-          cp runtime/app_pojavlauncher/build/outputs/apk/debug/*.apk artifacts/Minecraft-Java-Port-debug.apk
+          cp runtime/app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk artifacts/Minecraft-Java-Port-debug.apk
+          sha256sum artifacts/Minecraft-Java-Port-debug.apk > artifacts/Minecraft-Java-Port-debug.sha256
 
-      - name: Upload APK
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
           name: Minecraft-Java-Port-debug
-          path: artifacts/Minecraft-Java-Port-debug.apk
+          path: artifacts/*
