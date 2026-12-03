@@ -1,0 +1,40 @@
+name: Build Minecraft Java Android Port
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [minecraft-java-port]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build open-source Java compatibility engine
+        run: |
+          git clone --recursive --depth 1 https://github.com/AngelAuraMC/Amethyst-Android.git runtime
+          cd runtime
+          chmod +x gradlew
+          ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
+
+      - name: Package port APK
+        run: |
+          mkdir -p artifacts
+          cp runtime/app_pojavlauncher/build/outputs/apk/debug/*.apk artifacts/Minecraft-Java-Port-debug.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minecraft-Java-Port-debug
+          path: artifacts/Minecraft-Java-Port-debug.apk
